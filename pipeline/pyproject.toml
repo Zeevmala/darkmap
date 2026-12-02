@@ -6,10 +6,9 @@ requires-python = ">=3.12"
 dependencies = [
   "numpy>=2.0",
   "scipy>=1.13",
+  "pillow>=10.4",
+  "pmtiles>=3.4",
 ]
-
-[project.optional-dependencies]
-io = ["rasterio>=1.4", "h5py>=3.11", "pillow>=10.4", "pmtiles>=3.4"]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11", "scipy-stubs>=1.14"]
@@ -32,7 +31,11 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.mypy]
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "scripts"]
+
+[[tool.mypy.overrides]]
+module = ["pmtiles.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
