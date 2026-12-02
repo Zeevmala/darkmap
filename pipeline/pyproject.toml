@@ -32,10 +32,8 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.mypy]
 strict = true
 files = ["src", "tests", "scripts"]
-
-[[tool.mypy.overrides]]
-module = ["pmtiles.*"]
-ignore_missing_imports = true
+# pmtiles ships without type hints.
+untyped_calls_exclude = ["pmtiles"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
