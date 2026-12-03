@@ -47,7 +47,7 @@ export function buildStyle(
         encoding: "terrarium",
         tileSize: 256,
         maxzoom: skyMaxZoom,
-        attribution: skyAttribution,
+        attribution: `${skyAttribution} | Cloud forecast: <a href="https://open-meteo.com">Open-Meteo</a>`,
       },
     },
     layers: [...basemap.filter(isGround), sky, ...basemap.filter((layer) => !isGround(layer))],

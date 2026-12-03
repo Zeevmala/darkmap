@@ -111,3 +111,86 @@ body {
 .maplibregl-ctrl-attrib a {
   color: var(--cw-text-muted);
 }
+
+.dm-finder {
+  display: flex;
+  align-items: center;
+  gap: var(--cw-space-2);
+  padding-block-start: var(--cw-space-3);
+  border-block-start: var(--cw-stroke-hairline) solid var(--cw-border);
+}
+
+.dm-finder__radius {
+  block-size: 32px;
+  padding-inline: var(--cw-space-2);
+  border: var(--cw-stroke-hairline) solid var(--cw-border-strong);
+  border-radius: var(--cw-radius-md);
+  background: var(--cw-surface-2);
+  color: var(--cw-text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.dm-finder__results {
+  display: grid;
+  gap: var(--cw-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dm-finder__site {
+  display: grid;
+  grid-template-columns: 5ch 1fr auto;
+  gap: var(--cw-space-3);
+  inline-size: 100%;
+  padding: var(--cw-space-2);
+  border: 0;
+  border-radius: var(--cw-radius-md);
+  background: var(--cw-surface-2);
+  color: var(--cw-text);
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.dm-finder__site:hover,
+.dm-finder__site:focus-visible {
+  outline: 2px solid var(--cw-focus);
+  outline-offset: 1px;
+}
+
+.dm-finder__mag,
+.dm-finder__distance {
+  font-family: var(--cw-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.dm-finder__distance,
+.dm-finder__empty {
+  color: var(--cw-text-muted);
+}
+
+.dm-finder__empty {
+  font-size: 12px;
+}
+
+.dm-site-marker {
+  display: grid;
+  place-items: center;
+  inline-size: 22px;
+  block-size: 22px;
+  border: var(--cw-stroke-casing) solid var(--cw-data-casing);
+  border-radius: var(--cw-radius-pill);
+  background: var(--cw-data-selection);
+  color: var(--cw-data-casing);
+  font-family: var(--cw-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dm-tonight {
+  padding-block-start: var(--cw-space-3);
+  border-block-start: var(--cw-stroke-hairline) solid var(--cw-border);
+}
