@@ -40,7 +40,8 @@ def main(url: str, target: Path, west: float, south: float, east: float, north: 
 
     @lru_cache(maxsize=256)
     def get_bytes(offset: int, length: int) -> bytes:
-        request = urllib.request.Request(url, headers={"Range": f"bytes={offset}-{offset + length - 1}", "User-Agent": "pmtiles-extract"})
+        headers = {"Range": f"bytes={offset}-{offset + length - 1}", "User-Agent": "pmtiles-extract"}
+        request = urllib.request.Request(url, headers=headers)
         with urllib.request.urlopen(request, timeout=60) as response:
             data: bytes = response.read()
             return data
