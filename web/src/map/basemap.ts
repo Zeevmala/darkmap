@@ -11,6 +11,7 @@ import tokens from "../design/tokens.json";
 export const BASEMAP_SOURCE = "basemap";
 export const SATELLITE_SOURCE = "satellite";
 export const SATELLITE_LAYER = "satellite";
+export const TERRAIN_SOURCE = "terrain";
 export const OPENFREEMAP = "https://tiles.openfreemap.org";
 const FONT = ["Noto Sans Regular"];
 const FONT_ITALIC = ["Noto Sans Italic"];
@@ -38,6 +39,14 @@ export const basemapSources: Record<string, SourceSpecification> = {
     attribution:
       '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org">OpenMapTiles</a> © <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>',
   },
+  [TERRAIN_SOURCE]: {
+    type: "raster-dem",
+    tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+    encoding: "terrarium",
+    tileSize: 256,
+    maxzoom: 12,
+    attribution: '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain: Mapzen, AWS Open Data</a>',
+  },
   [SATELLITE_SOURCE]: {
     type: "raster",
     tiles: ["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg"],
@@ -62,6 +71,17 @@ export const groundLayers = [
     "source-layer": "landcover",
     filter: ["match", ["get", "class"], ["wood", "grass"], true, false],
     paint: { "fill-color": c.green, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0.4, 9, 1] },
+  },
+  {
+    id: "relief",
+    type: "hillshade",
+    source: TERRAIN_SOURCE,
+    paint: {
+      "hillshade-shadow-color": c.water,
+      "hillshade-highlight-color": c.roadMinor,
+      "hillshade-accent-color": c.land,
+      "hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], 3, 0.25, 9, 0.5],
+    },
   },
   { id: "water", type: "fill", source: BASEMAP_SOURCE, "source-layer": "water", paint: { "fill-color": c.water } },
   {

@@ -38,4 +38,4 @@ Zenith brightness at a place is the sum of every lit pixel's radiance times its 
 
 ## Credits
 
-Night lights: NASA Black Marble (VNP46A4). Basemap: OpenStreetMap contributors, OpenMapTiles schema, served by OpenFreeMap. Satellite: Sentinel-2 cloudless 2016 by EOX (CC BY 4.0). Cloud forecast: Open-Meteo. Design system: Cartowolf.
+Night lights: NASA Black Marble (VNP46A4). Basemap: OpenStreetMap contributors, OpenMapTiles schema, served by OpenFreeMap. Satellite: Sentinel-2 cloudless 2016 by EOX (CC BY 4.0). Terrain: Mapzen terrain tiles on AWS Open Data. Cloud forecast: Open-Meteo. Design system: Cartowolf.
