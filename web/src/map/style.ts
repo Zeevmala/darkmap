@@ -1,28 +1,15 @@
-/** Builds the MapLibre style: Cartowolf night basemap with the sky layer between ground and linework. */
+/** Builds the MapLibre style: the night basemap with the sky layer between ground and linework. */
 
-import { layers } from "@protomaps/basemaps";
 import type { LayerSpecification, StyleSpecification } from "maplibre-gl";
-import flavors from "../design/protomaps-flavors.json";
 import ramps from "../design/ramps.json";
+import { OPENFREEMAP, basemapSources, groundLayers, overLayers } from "./basemap";
 import { colorReliefStops } from "./sky";
 
 export const SKY_SOURCE = "sky";
 export const SKY_LAYER = "sky-brightness";
-const ASSETS = "https://protomaps.github.io/basemaps-assets";
 
-/** Basemap layers drawn under the sky: ground fills only. Everything else reads on top of it. */
-function isGround(layer: LayerSpecification): boolean {
-  return layer.type === "background" || layer.type === "fill";
-}
-
-export function buildStyle(
-  basemapUrl: string,
-  skyUrl: string,
-  skyMaxZoom: number,
-  skyAttribution: string,
-): StyleSpecification {
-  const basemap = layers("basemap", flavors["dark-night"], { lang: "en" }) as LayerSpecification[];
-  const sky: LayerSpecification = {
+export function buildStyle(skyUrl: string, skyMaxZoom: number, skyAttribution: string): StyleSpecification {
+  const sky = {
     id: SKY_LAYER,
     type: "color-relief",
     source: SKY_SOURCE,
@@ -32,15 +19,9 @@ export function buildStyle(
   } as LayerSpecification;
   return {
     version: 8,
-    glyphs: `${ASSETS}/fonts/{fontstack}/{range}.pbf`,
-    sprite: `${ASSETS}/sprites/v4/dark`,
+    glyphs: `${OPENFREEMAP}/fonts/{fontstack}/{range}.pbf`,
     sources: {
-      basemap: {
-        type: "vector",
-        url: `pmtiles://${basemapUrl}`,
-        attribution:
-          '<a href="https://protomaps.com">Protomaps</a> © <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>',
-      },
+      ...basemapSources,
       [SKY_SOURCE]: {
         type: "raster-dem",
         url: `pmtiles://${skyUrl}`,
@@ -50,6 +31,6 @@ export function buildStyle(
         attribution: `${skyAttribution} | Cloud forecast: <a href="https://open-meteo.com">Open-Meteo</a>`,
       },
     },
-    layers: [...basemap.filter(isGround), sky, ...basemap.filter((layer) => !isGround(layer))],
+    layers: [...groundLayers, sky, ...overLayers],
   };
 }

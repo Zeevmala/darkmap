@@ -16,6 +16,7 @@ cd web && npm run check                                             # typecheck,
 - Every raster is EPSG:4326, pixel centres, rows north to south. Distances are great-circle on the sphere in `darkmap.atmosphere.EARTH_RADIUS_KM`. Never measure in degrees.
 - The map and the numbers come from the same value tiles. Do not add pre-coloured tiles.
 - Colours come from Cartowolf tokens (`web/src/design/`, copied from `Zeevmala/factory/design/dist`). No hand-written colours; the colour lint enforces it.
+- No API keys or tokens in the web app: every service it calls is keyless (OpenFreeMap, EOX, Open-Meteo).
 - No data, tiles or credentials in git. Pipeline outputs are release assets.
 - Synthetic data is always labelled on screen and never deployed.
 - A physical constant or formula cites its source in the docstring. A test checks it against something independent (a closed form, a normalisation, a published law), not against the code's own output.

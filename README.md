@@ -23,8 +23,6 @@ docs/       design, decisions, lessons
 ```bash
 cd pipeline
 uv run python scripts/make_fixture.py ../web/public/fixture/sky.pmtiles          # SYNTHETIC lights
-uv run python scripts/extract_basemap.py https://build.protomaps.com/<YYYYMMDD>.pmtiles \
-    ../web/public/fixture/basemap.pmtiles 24 25 40 38 8
 cd ../web && npm ci && npm run dev
 ```
 
@@ -40,4 +38,4 @@ Zenith brightness at a place is the sum of every lit pixel's radiance times its 
 
 ## Credits
 
-Night lights: NASA Black Marble (VNP46A4). Basemap data: OpenStreetMap contributors, via Protomaps. Design system: Cartowolf.
+Night lights: NASA Black Marble (VNP46A4). Basemap: OpenStreetMap contributors, OpenMapTiles schema, served by OpenFreeMap. Satellite: Sentinel-2 cloudless 2016 by EOX (CC BY 4.0). Cloud forecast: Open-Meteo. Design system: Cartowolf.

@@ -9,14 +9,14 @@ import "./style.css";
 import { type Site, findDarkest } from "./map/finder";
 import { skyAt } from "./map/inspect";
 import { LandMask } from "./map/land";
-import { buildStyle } from "./map/style";
+import { OPENFREEMAP, SATELLITE_LAYER } from "./map/basemap";
+import { SKY_LAYER, buildStyle } from "./map/style";
 import { cloudCover, tonight } from "./sky/tonight";
 import { renderCard, renderSites, renderTonight } from "./ui/card";
 import { renderLegend } from "./ui/legend";
 
 const absolute = (path: string): string => new URL(path, window.location.href).toString();
 const SKY_URL = absolute(import.meta.env.VITE_SKY_URL ?? "fixture/sky.pmtiles");
-const BASEMAP_URL = absolute(import.meta.env.VITE_BASEMAP_URL ?? "fixture/basemap.pmtiles");
 
 function element(id: string): HTMLElement {
   const found = document.getElementById(id);
@@ -30,8 +30,6 @@ async function start(): Promise<void> {
   maplibregl.addProtocol("pmtiles", protocol.tile);
   const sky = new PMTiles(SKY_URL);
   protocol.add(sky);
-  const basemap = new PMTiles(BASEMAP_URL);
-  protocol.add(basemap);
   const [header, metadata] = await Promise.all([sky.getHeader(), sky.getMetadata() as Promise<Record<string, unknown>>]);
 
   const synthetic = metadata.synthetic === true;
@@ -45,7 +43,6 @@ async function start(): Promise<void> {
   const map = new maplibregl.Map({
     container: "map",
     style: buildStyle(
-      BASEMAP_URL,
       SKY_URL,
       header.maxZoom,
       synthetic ? "Sky brightness: synthetic test data" : "Night lights: NASA Black Marble",
@@ -58,9 +55,18 @@ async function start(): Promise<void> {
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-right");
 
+  const satellite = element("satellite");
+  satellite.addEventListener("click", () => {
+    const on = satellite.getAttribute("aria-pressed") !== "true";
+    satellite.setAttribute("aria-pressed", String(on));
+    map.setLayoutProperty(SATELLITE_LAYER, "visibility", on ? "visible" : "none");
+    map.setPaintProperty(SKY_LAYER, "color-relief-opacity", on ? 0.6 : 1);
+  });
+
   const marker = new maplibregl.Marker({ element: Object.assign(document.createElement("div"), { className: "cw-marker" }) });
   const finderZoom = Math.min(6, header.maxZoom);
-  const land = new LandMask(basemap, Math.min(8, (await basemap.getHeader()).maxZoom));
+  const tileJson = (await (await fetch(`${OPENFREEMAP}/planet`)).json()) as { tiles: string[] };
+  const land = new LandMask(tileJson.tiles[0] as string, 8);
   let origin = { lng: 0, lat: 0 };
   let sites: Site[] = [];
   let siteMarkers: maplibregl.Marker[] = [];

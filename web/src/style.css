@@ -194,3 +194,15 @@ body {
   padding-block-start: var(--cw-space-3);
   border-block-start: var(--cw-stroke-hairline) solid var(--cw-border);
 }
+
+.dm-layers {
+  position: fixed;
+  inset-block-start: 84px;
+  inset-inline-end: 10px;
+}
+
+.dm-layers__button {
+  inline-size: auto;
+  padding-inline: var(--cw-space-3);
+  font-size: 13px;
+}
