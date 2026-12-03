@@ -1,0 +1,113 @@
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  block-size: 100%;
+  margin: 0;
+  background: var(--cw-map-night-land);
+  color: var(--cw-text);
+  font-family: var(--cw-font-sans);
+}
+
+#map {
+  position: fixed;
+  inset: 0;
+}
+
+.dm-legend {
+  position: fixed;
+  inset-block-end: var(--cw-space-6);
+  inset-inline-start: var(--cw-space-3);
+  inline-size: 264px;
+}
+
+.dm-legend__classes {
+  position: relative;
+  block-size: 14px;
+  color: var(--cw-text-muted);
+  font-family: var(--cw-font-condensed);
+  font-size: 11px;
+}
+
+.dm-legend__classes span,
+.dm-legend__ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.dm-legend__ticks {
+  position: relative;
+  block-size: 16px;
+}
+
+.dm-legend__note {
+  margin: 0;
+  color: var(--cw-text-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.dm-card {
+  position: fixed;
+  inset-block-start: var(--cw-space-3);
+  inset-inline-start: var(--cw-space-3);
+  z-index: var(--cw-z-sheet);
+}
+
+.dm-card__value {
+  margin: 0;
+  font-family: var(--cw-font-mono);
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.dm-card__unit {
+  color: var(--cw-text-muted);
+  font-size: 13px;
+}
+
+.dm-card__rows {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--cw-space-1) var(--cw-space-3);
+  margin: 0;
+  font-size: 13px;
+}
+
+.dm-card__rows dt {
+  color: var(--cw-text-muted);
+}
+
+.dm-card__rows dd {
+  margin: 0;
+  font-family: var(--cw-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.dm-notice {
+  position: fixed;
+  inset-block-start: var(--cw-space-3);
+  inset-inline: 0;
+  z-index: var(--cw-z-toast);
+  inline-size: fit-content;
+  margin-inline: auto;
+  padding: var(--cw-space-2) var(--cw-space-3);
+  border-radius: var(--cw-radius-md);
+  background: var(--cw-warning);
+  color: var(--cw-warning-on);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.maplibregl-ctrl-attrib {
+  background: var(--cw-overlay) !important;
+  color: var(--cw-text-muted);
+  font-size: 11px;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--cw-text-muted);
+}

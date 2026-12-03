@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>darkmap — where the night sky is darkest</title>
+    <meta name="description" content="A global map of night-sky darkness for stargazing, modelled from satellite night lights." />
+  </head>
+  <body>
+    <main id="map" class="cw-map" aria-label="Map of zenith night-sky brightness"></main>
+    <div id="notice" class="dm-notice" hidden></div>
+    <aside id="legend" class="cw-legend dm-legend" aria-label="Legend"></aside>
+    <section id="card" class="cw-place-card dm-card" aria-live="polite" hidden></section>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

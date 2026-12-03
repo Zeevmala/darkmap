@@ -1,0 +1,25 @@
+{
+  "name": "darkmap-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "colors": "node src/design/check-colors.mjs src index.html",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run colors && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@protomaps/basemaps": "^5.7.2",
+    "astronomy-engine": "^2.1.19",
+    "maplibre-gl": "^6.20.0",
+    "pmtiles": "^4.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

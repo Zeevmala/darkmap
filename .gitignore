@@ -10,3 +10,4 @@ data/
 *.tif
 *.h5
 .env
+web/public/fixture/
