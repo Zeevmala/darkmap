@@ -11,3 +11,4 @@ data/
 *.h5
 .env
 web/public/fixture/
+.factory-run/
