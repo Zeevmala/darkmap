@@ -102,4 +102,8 @@ node "$E/record.mjs" --id data.real-sky --kind capability --status "$real_status
 # Vite base "./" so served at /. MapLibre adds its canvas only after the sky archive's header loads.
 [ -d dist ] && node "$E/page-check.mjs" --dir dist --base / --prefix design.home --wait-for .maplibregl-canvas
 
+# The owner's scenarios: the app driven with a fixed seed, clock and position (factory evals/DRIVE.md).
+# Off-site tiles, TileJSON and the Open-Meteo forecast are answered from .factory/scenarios/fixtures.
+[ -d dist ] && [ -d "$ROOT/.factory/scenarios" ] && node "$E/drive.mjs" --dir dist --base / --scenarios "$ROOT/.factory/scenarios" --repeat 2
+
 exit 0
