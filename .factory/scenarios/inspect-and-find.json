@@ -1,0 +1,101 @@
+{
+  "schema": "factory-drive/1",
+  "name": "inspect-and-find",
+  "description": "A click at the map's centre (32.0 E, 31.5 N) shows its sky brightness, tonight's dark hours, Moon and fixture cloud cover; Find lists the five darkest places within 100 km.",
+  "kind": "regression",
+  "viewport": "desktop",
+  "seed": 1,
+  "clock": {
+    "at": "2026-09-15T15:00:00Z",
+    "mode": "fixed"
+  },
+  "network": {
+    "fixtures": {
+      "https://tiles.openfreemap.org/planet": "fixtures/openfreemap-planet.json",
+      "https://tiles.openfreemap.org/planet/**": "fixtures/basemap-empty.pbf",
+      "https://tiles.openfreemap.org/fonts/**": "fixtures/basemap-empty.pbf",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/**": "fixtures/terrain-flat.png",
+      "https://tiles.maps.eox.at/wmts/**": "fixtures/satellite-dark.png",
+      "https://api.open-meteo.com/v1/forecast*": "fixtures/open-meteo-forecast.json"
+    }
+  },
+  "steps": [
+    {
+      "wait": ".maplibregl-canvas",
+      "timeout": 20000
+    },
+    {
+      "expect": {
+        "selector": ".maplibregl-ctrl-attrib-inner",
+        "text": "Open-Meteo"
+      },
+      "timeout": 20000,
+      "note": "the sky archive's source is drawn, so the map and its click handler are set up"
+    },
+    {
+      "click": ".maplibregl-canvas",
+      "note": "the canvas centre is the archive's centre, 32.0 E 31.5 N"
+    },
+    {
+      "expect": {
+        "selector": ".dm-card__value",
+        "text": "^21\\.(89|90) mag/arcsec²$"
+      }
+    },
+    {
+      "expect": {
+        "selector": "#card",
+        "text": "Position\\s*31\\.[45]\\d{3}° N\\s+(31\\.9|32\\.0)\\d{3}° E"
+      },
+      "note": "latitude first, north; longitude east"
+    },
+    {
+      "expect": {
+        "selector": "#tonight",
+        "text": "05:19\\sPM–02:14\\sAM · 8\\.9 h[\\s\\S]*23 % lit · up for 11 % of it[\\s\\S]*10 % cover \\(Open-Meteo\\)[\\s\\S]*UTC"
+      },
+      "note": "astronomical dark 17:19-02:14 UTC on 15-16 Sep 2026; the fixture's ten night hours average 10 %"
+    },
+    {
+      "screenshot": "inspected"
+    },
+    {
+      "click": "#finder button[type=submit]"
+    },
+    {
+      "expect": {
+        "selector": ".dm-finder__site",
+        "count": 5
+      }
+    },
+    {
+      "expect": {
+        "selector": ".dm-finder__site .dm-finder__mag",
+        "text": "^21\\.99$"
+      }
+    },
+    {
+      "expect": {
+        "selector": ".dm-finder__site .dm-finder__distance",
+        "text": "^6\\d km$"
+      },
+      "note": "the nearest of the darkest, over the sea north of the click"
+    },
+    {
+      "expect": {
+        "selector": ".dm-finder__results",
+        "text": "Straight-line distance\\. Road access is not checked\\.$"
+      }
+    },
+    {
+      "expect": {
+        "selector": ".dm-site-marker",
+        "count": 5,
+        "visible": false
+      }
+    },
+    {
+      "screenshot": "darkest-sites"
+    }
+  ]
+}
