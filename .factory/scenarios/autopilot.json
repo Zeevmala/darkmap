@@ -1,0 +1,60 @@
+{
+  "schema": "factory-drive/1",
+  "name": "autopilot",
+  "description": "Twenty seeded presses on the layer button, zoom buttons, radius, Find and the found sites after a point is inspected; nothing may throw or log an error.",
+  "kind": "regression",
+  "viewport": "phone",
+  "seed": 5,
+  "clock": {
+    "at": "2026-09-15T15:00:00Z",
+    "mode": "fixed"
+  },
+  "network": {
+    "fixtures": {
+      "https://tiles.openfreemap.org/planet": "fixtures/openfreemap-planet.json",
+      "https://tiles.openfreemap.org/planet/**": "fixtures/basemap-empty.pbf",
+      "https://tiles.openfreemap.org/fonts/**": "fixtures/basemap-empty.pbf",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/**": "fixtures/terrain-flat.png",
+      "https://tiles.maps.eox.at/wmts/**": "fixtures/satellite-dark.png",
+      "https://api.open-meteo.com/v1/forecast*": "fixtures/open-meteo-forecast.json"
+    }
+  },
+  "steps": [
+    {
+      "wait": ".maplibregl-canvas",
+      "timeout": 20000
+    },
+    {
+      "expect": {
+        "selector": ".maplibregl-ctrl-attrib-inner",
+        "text": "Open-Meteo"
+      },
+      "timeout": 20000,
+      "note": "the sky archive's source is drawn, so the map and its click handler are set up"
+    },
+    {
+      "click": ".maplibregl-canvas"
+    },
+    {
+      "expect": {
+        "selector": ".dm-card__value",
+        "text": "mag/arcsec²$"
+      }
+    },
+    {
+      "autopilot": {
+        "actions": 20,
+        "settle": 300
+      }
+    },
+    {
+      "expect": ".maplibregl-canvas"
+    },
+    {
+      "expect": {
+        "selector": "#card",
+        "text": "mag/arcsec²"
+      }
+    }
+  ]
+}
