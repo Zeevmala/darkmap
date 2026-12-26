@@ -26,6 +26,17 @@ uv run python scripts/make_fixture.py ../web/public/fixture/sky.pmtiles         
 cd ../web && npm ci && npm run dev
 ```
 
+## Reading night lights
+
+`darkmap.source.read_vnp46a4_tile(path)` reads one tile of NASA Black Marble VNP46A4 (annual composite, HDF5) and returns radiance in nW·cm⁻²·sr⁻¹ with the tile's EPSG:4326 grid.
+
+- Layer: `AllAngle_Composite_Snow_Free` by default; any of the six composites by name.
+- Masking: a pixel is NaN (unknown, not dark) if it holds the fill value or a quality code that was not accepted. Fill value, scale factor and offset are read from the dataset's attributes. `accept_quality` defaults to good quality only (`0`); poor (`1`) and gap-filled (`2`) can be added. `accept_land_water` optionally keeps only chosen land/water codes.
+- Checks: the tile indices come from the file name (`h20v05` is 20–30°E, 30–40°N); the array size and any coordinates in the file must agree with them. A file that is not VNP46A4 raises `NotVnp46a4Error`.
+- The product facts (group path, layer names, fill values, quality codes, tile grid) are constants at the top of `pipeline/src/darkmap/source.py`, each with its source and whether it was verified.
+
+Still missing: the reader has only been run on a small synthetic file written by the tests (`pipeline/tests/synthetic_vnp46a4.py`), never on a real tile, because no Earthdata token has been provided. There is no download, no mosaic of several tiles, no 15″ to 30″ aggregation, no command-line build and no calibration yet, so the map still shows the synthetic fixture.
+
 ## Run the checks
 
 ```bash
